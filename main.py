@@ -25,6 +25,14 @@ def 읽기(경로):
     
     return 행들
 
+def 내보내기(합계, 경로="결과.csv"):
+    """분류별 합계를 CSV 파일로 저장한다."""
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["분류", "합계"])
+        for 분류 in sorted(합계, key=lambda k: -합계[k]):
+            쓰기.writerow([분류, 합계[분류]])
+
 
 def 정제(행들, 설정):
     """쓸 수 없는 행을 걸러 내고 (날짜, 분류, 수치) 목록으로 바꾼다."""
@@ -72,7 +80,7 @@ def 분석하고_출력하기(남김, 설정):
         합계[분류] = 합계[분류] + 값
     for 분류 in sorted(합계, key=lambda k: -합계[k]):
         print("  %-12s %10s %s" % (분류, format(합계[분류], ","), 단위))
-
+    내보내기(합계)
     print()
     print("[분류별 건수]")
     건수 = {}
