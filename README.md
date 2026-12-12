@@ -52,9 +52,12 @@ python3 main.py
 - AI 를 어디에 썼는지: ChatGPT를 사용해 코드의 문제를 파악하고 수정 방향과 기록 작성을 도움받았습니다. (자세한 것은 `prompts.md`)
 
 ## 테스트
-현재 자동 테스트는 아직 추가하지 않았습니다.
+프로젝트 폴더에서 다음 명령을 실행합니다.
+
 ```bash
 pytest -v
 ```
 
-(테스트 ○개. 무엇을 막는 테스트인지는 `test_project.py` 의 함수 이름을 보세요.)
+(테스트 2개. )
+test_maximum_amount_is_kept: 최댓값 80,000원이 분석 결과에 포함되는지 확인합니다.
+test_duplicate_order_is_kept_once: 완전히 같은 주문 행이 한 번만 남는지 확인합니다.
